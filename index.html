@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amathonga Funeral Services – Honouring Life</title>
+<link rel="icon" type="image/x-icon" href="logo.jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --royal: #1565C0;
+    --royal-dark: #0D47A1;
+    --royal-light: #1E88E5;
+    --royal-pale: #BBDEFB;
+    --gold: #C9A84C;
+    --gold-light: #E8C96E;
+    --bg: #F8FAFF;
+    --surface: #FFFFFF;
+    --surface2: #EEF4FF;
+    --text: #1A1A2E;
+    --text-muted: #4A5568;
+    --border: #C5D8F5;
+    --shadow: rgba(21,101,192,0.12);
+    --nav-bg: rgba(255,255,255,0.97);
+    --footer-bg: #0D2B5E;
+    --overlay: rgba(13,71,161,0.85);
+  }
+  [data-theme="dark"] {
+    --bg: #0A1628;
+    --surface: #112040;
+    --surface2: #162D55;
+    --text: #E8F0FE;
+    --text-muted: #93B4E0;
+    --border: #1E3A6E;
+    --shadow: rgba(0,0,0,0.4);
+    --nav-bg: rgba(10,22,40,0.97);
+    --footer-bg: #061020;
+    --overlay: rgba(6,16,32,0.88);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .35s, color .35s;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 20px var(--shadow);
+    transition: background .35s;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 70px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .nav-logo-circle {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--royal), var(--royal-dark));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700;
+    box-shadow: 0 2px 12px rgba(21,101,192,0.35);
+    border: 2px solid var(--gold);
+    flex-shrink: 0;
+  }
+  .nav-logo-text { line-height: 1.1; }
+  .nav-logo-text strong { display: block; font-family: 'Playfair Display', serif; font-size: 15px; color: var(--royal); }
+  .nav-logo-text span { font-size: 10px; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 6px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--text); font-size: 13px; font-weight: 700;
+    letter-spacing: .5px; text-transform: uppercase;
+    padding: 8px 12px; border-radius: 6px;
+    transition: color .2s, background .2s;
+  }
+  .nav-links a:hover { color: var(--royal); background: var(--royal-pale); }
+
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+  /* Theme toggle */
+  .theme-btn {
+    width: 44px; height: 24px; border-radius: 12px;
+    background: var(--royal); border: none; cursor: pointer; position: relative;
+    transition: background .3s; flex-shrink: 0;
+  }
+  .theme-btn::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 18px; height: 18px; border-radius: 50%; background: #fff;
+    transition: transform .3s;
+  }
+  [data-theme="dark"] .theme-btn::after { transform: translateX(20px); }
+  .theme-icon { font-size: 13px; position: absolute; top: 50%; transform: translateY(-50%); }
+  .theme-icon.sun { left: 5px; }
+  .theme-icon.moon { right: 5px; }
+
+  .cta-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #1A1A00; font-weight: 700; font-size: 12px; letter-spacing: .5px;
+    padding: 9px 18px; border-radius: 6px; border: none; cursor: pointer;
+    text-decoration: none; white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(201,168,76,0.35);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,168,76,0.45); }
+
+  /* Hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; border: none; background: none; }
+  .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all .3s; }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none; flex-direction: column;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 16px 24px 24px; gap: 4px;
+  }
+  .mobile-menu a {
+    text-decoration: none; color: var(--text); font-size: 15px; font-weight: 700;
+    letter-spacing: .5px; text-transform: uppercase;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+    transition: color .2s;
+  }
+  .mobile-menu a:hover { color: var(--royal); }
+  .mobile-menu.open { display: flex; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0D47A1 0%, #1565C0 40%, #1E88E5 75%, #42A5F5 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding-top: 70px;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  /* decorative circles */
+  .hero-circle {
+    position: absolute; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.1);
+    animation: spin 30s linear infinite;
+  }
+  .hero-circle:nth-child(2) { width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .hero-circle:nth-child(3) { width: 700px; height: 700px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-duration: 45s; animation-direction: reverse; }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .hero-content {
+    position: relative; text-align: center; color: #fff;
+    max-width: 760px; padding: 0 24px;
+    animation: fadeUp .9s ease both;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 20px;
+    padding: 6px 18px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 24px; backdrop-filter: blur(8px);
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 700; line-height: 1.1;
+    margin-bottom: 16px; text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+  .hero h1 em { color: var(--gold-light); font-style: normal; }
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.2rem); opacity: .9; max-width: 560px; margin: 0 auto 36px;
+    line-height: 1.7; font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: #1A1200; font-weight: 700; padding: 15px 32px; border-radius: 8px;
+    text-decoration: none; font-size: 14px; letter-spacing: .5px;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.5);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.6); }
+  .btn-outline {
+    background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.5);
+    color: #fff; font-weight: 700; padding: 13px 32px; border-radius: 8px;
+    text-decoration: none; font-size: 14px; letter-spacing: .5px;
+    backdrop-filter: blur(8px); transition: background .2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.2); }
+
+  .hero-scroll {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.6); font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .scroll-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); animation: bounce 1.5s infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 24px; }
+  .container { max-width: 1200px; margin: auto; }
+
+  .section-label {
+    display: inline-block; font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--royal); font-weight: 700;
+    margin-bottom: 12px; padding: 5px 14px;
+    background: var(--royal-pale); border-radius: 20px;
+  }
+  [data-theme="dark"] .section-label { background: rgba(21,101,192,0.2); color: var(--royal-light); }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--text); margin-bottom: 16px;
+  }
+  .section-title em { color: var(--royal); font-style: normal; }
+  .section-subtitle { color: var(--text-muted); font-size: 1.05rem; max-width: 600px; line-height: 1.7; }
+  .divider {
+    width: 60px; height: 3px; background: linear-gradient(to right, var(--gold), var(--gold-light));
+    border-radius: 2px; margin: 20px 0;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: linear-gradient(135deg, var(--royal) 0%, var(--royal-dark) 100%);
+    border-radius: 20px; padding: 50px 40px; color: #fff; text-align: center;
+    position: relative; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(21,101,192,0.35);
+  }
+  .about-card::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .about-card-icon { font-size: 56px; margin-bottom: 16px; }
+  .about-card h3 { font-size: 1.6rem; margin-bottom: 10px; }
+  .about-card p { opacity: .85; font-size: .95rem; line-height: 1.7; }
+  .about-stat {
+    position: absolute; background: var(--gold); color: #1A1200;
+    border-radius: 12px; padding: 14px 20px; font-weight: 700;
+    box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+  }
+  .about-stat-1 { bottom: -20px; left: -20px; }
+  .about-stat-2 { top: -20px; right: -20px; }
+  .about-stat .num { font-family: 'Playfair Display', serif; font-size: 1.5rem; display: block; }
+  .about-stat .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+
+  .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .value-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface2); border-radius: 10px; padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+  .value-icon { font-size: 22px; flex-shrink: 0; }
+  .value-item span { font-size: 14px; font-weight: 700; color: var(--text); }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--surface2); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-top: 50px; }
+  .service-card {
+    background: var(--surface); border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    position: relative; display: flex; flex-direction: column;
+  }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--royal), var(--royal-light));
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px var(--shadow); border-color: var(--royal-light); }
+  .service-card:hover::after { transform: scaleX(1); }
+  /* Image area */
+  .service-img {
+    width: 100%; aspect-ratio: 16/10; overflow: hidden;
+    background: linear-gradient(135deg, var(--royal-pale), var(--surface2));
+    position: relative; flex-shrink: 0;
+  }
+  [data-theme="dark"] .service-img { background: linear-gradient(135deg, rgba(21,101,192,0.2), var(--surface2)); }
+  .service-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .4s ease;
+  }
+  .service-card:hover .service-img img { transform: scale(1.06); }
+  /* Placeholder shown when no real image is provided */
+  .service-img-placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; color: var(--text-muted);
+  }
+  .service-img-placeholder .ph-icon { font-size: 38px; }
+  .service-img-placeholder span { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: .7; }
+  /* Text body */
+  .service-body { padding: 22px 24px 28px; flex: 1; }
+  .service-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text); }
+  .service-card p { font-size: .88rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ── PACKAGES ── */
+  .packages-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; margin-top: 50px; }
+  .package-card {
+    background: var(--surface); border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: 0 4px 20px var(--shadow);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .package-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px var(--shadow); }
+  .package-card.featured { border-color: var(--gold); position: relative; }
+  .package-card.featured::before {
+    content: 'Most Popular'; position: absolute; top: 20px; right: -28px;
+    background: var(--gold); color: #1A1200; font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 5px 40px; transform: rotate(45deg);
+  }
+  .package-header { background: linear-gradient(135deg, var(--royal), var(--royal-dark)); padding: 32px 28px; color: #fff; }
+  .package-card.featured .package-header { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #1A1200; }
+  .package-header h3 { font-size: 1.4rem; margin-bottom: 6px; }
+  .package-header .pkg-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; opacity: .8; }
+  .package-body { padding: 28px; }
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .pkg-features li { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--text-muted); }
+  .pkg-features li::before { content: '✓'; color: var(--royal); font-weight: 700; flex-shrink: 0; }
+  .pkg-note { font-size: .85rem; color: var(--text-muted); font-style: italic; text-align: center; margin-bottom: 20px; }
+
+  /* ── GALLERY SLIDESHOW ── */
+  .gallery-section { background: var(--surface2); }
+  .slideshow-card {
+    margin-top: 50px; background: var(--surface);
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: 0 8px 40px var(--shadow);
+    position: relative;
+  }
+  .slideshow-track {
+    position: relative; width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #0A1628;
+  }
+  @media (max-width: 600px) { .slideshow-track { aspect-ratio: 4/3; } }
+  .slide {
+    position: absolute; inset: 0;
+    opacity: 0; transition: opacity .7s ease;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slide.active { opacity: 1; }
+  .slide img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  /* Placeholder slides (remove once real images added) */
+  .slide-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; color: rgba(255,255,255,0.5);
+    background: linear-gradient(135deg, #0D47A1, #1565C0);
+  }
+  .slide-placeholder .ph-big { font-size: 64px; }
+  .slide-placeholder p { font-size: .9rem; letter-spacing: 1px; }
+  /* Slide label overlay */
+  .slide-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+    color: #fff; padding: 40px 28px 20px; font-size: .95rem; font-weight: 700;
+    letter-spacing: .5px; pointer-events: none;
+  }
+  /* Controls */
+  .slideshow-controls {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px; background: var(--surface); flex-wrap: wrap; gap: 12px;
+  }
+  .slide-arrow {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 2px solid var(--border); background: var(--surface2);
+    color: var(--text); font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .slide-arrow:hover { background: var(--royal); border-color: var(--royal); color: #fff; }
+  .slide-dots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .slide-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--border); border: none; cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .slide-dot.active { background: var(--royal); transform: scale(1.3); }
+  .slide-counter { font-size: 13px; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+  /* Autoplay toggle */
+  .play-btn {
+    background: none; border: 2px solid var(--border); border-radius: 20px;
+    padding: 6px 14px; font-size: 12px; font-weight: 700; letter-spacing: .5px;
+    color: var(--text-muted); cursor: pointer; transition: all .2s; white-space: nowrap;
+  }
+  .play-btn:hover { border-color: var(--royal); color: var(--royal); }
+  .play-btn.playing { border-color: var(--royal); color: var(--royal); background: var(--royal-pale); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 50px; }
+  .testi-card {
+    background: var(--surface); border-radius: 16px; padding: 32px 28px;
+    border: 1px solid var(--border); box-shadow: 0 4px 20px var(--shadow);
+    position: relative;
+  }
+  .testi-card::before { content: '"'; font-size: 80px; color: var(--royal-pale); font-family: 'Playfair Display', serif; position: absolute; top: 10px; left: 20px; line-height: 1; }
+  [data-theme="dark"] .testi-card::before { color: rgba(21,101,192,0.2); }
+  .testi-text { font-size: .95rem; line-height: 1.75; color: var(--text-muted); margin-bottom: 20px; position: relative; z-index: 1; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--royal), var(--royal-light)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 16px; }
+  .testi-info strong { display: block; font-size: 14px; color: var(--text); }
+  .testi-info span { font-size: 12px; color: var(--text-muted); }
+  .stars { color: var(--gold); font-size: 14px; margin-bottom: 16px; }
+
+  /* ── COVER / BOOKING ── */
+  .cover-section { background: var(--surface2); }
+  .forms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 50px; }
+  .form-card {
+    background: var(--surface); border-radius: 20px; padding: 40px 36px;
+    border: 1px solid var(--border); box-shadow: 0 4px 24px var(--shadow);
+  }
+  .form-card h3 { font-size: 1.5rem; margin-bottom: 8px; }
+  .form-card .sub { color: var(--text-muted); font-size: .9rem; margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface2);
+    color: var(--text); font-family: 'Lato', sans-serif; font-size: 14px;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--royal); box-shadow: 0 0 0 3px rgba(21,101,192,0.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .submit-btn {
+    width: 100%; padding: 14px; background: linear-gradient(135deg, var(--royal), var(--royal-dark));
+    color: #fff; border: none; border-radius: 8px; font-weight: 700;
+    font-size: 14px; letter-spacing: .5px; text-transform: uppercase; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 16px rgba(21,101,192,0.35);
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(21,101,192,0.45); }
+  .success-msg { display: none; background: #E8F5E9; border: 1px solid #A5D6A7; color: #2E7D32; padding: 14px 16px; border-radius: 8px; margin-top: 16px; font-size: .9rem; }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 50px; align-items: start; margin-top: 50px; }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 16px; }
+  .contact-icon {
+    width: 50px; height: 50px; border-radius: 12px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--royal), var(--royal-dark));
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+    box-shadow: 0 4px 16px rgba(21,101,192,0.3);
+  }
+  .contact-item h4 { font-family: 'Lato', sans-serif; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .contact-item p, .contact-item a { font-size: .95rem; color: var(--text); text-decoration: none; }
+  .contact-item a:hover { color: var(--royal); }
+
+  .map-placeholder {
+    background: var(--surface2); border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: 0 4px 24px var(--shadow);
+  }
+  .map-embed { width: 100%; height: 320px; border: none; border-radius: 20px; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: linear-gradient(135deg, var(--royal-dark) 0%, var(--royal) 50%, var(--royal-light) 100%);
+    padding: 70px 24px; text-align: center; color: #fff;
+    position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cta-band h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 16px; position: relative; }
+  .cta-band p { opacity: .9; max-width: 550px; margin: 0 auto 32px; line-height: 1.7; position: relative; }
+  .cta-band-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .wa-btn {
+    background: #25D366; color: #fff; font-weight: 700;
+    padding: 15px 32px; border-radius: 8px; text-decoration: none;
+    font-size: 14px; letter-spacing: .5px;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.4); transition: transform .2s;
+  }
+  .wa-btn:hover { transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--footer-bg); color: rgba(255,255,255,0.8);
+    padding: 60px 24px 24px;
+  }
+  .footer-grid { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand { color: rgba(255,255,255,0.9); }
+  .footer-brand .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .footer-brand .logo .circle { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--royal), var(--royal-light)); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 16px; border: 2px solid var(--gold); }
+  .footer-brand .logo strong { font-family: 'Playfair Display', serif; font-size: 16px; }
+  .footer-brand p { font-size: .9rem; line-height: 1.7; opacity: .75; margin-bottom: 20px; }
+  .social-links { display: flex; gap: 10px; }
+  .social-link {
+    width: 36px; height: 36px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+    transition: background .2s, border-color .2px;
+    text-decoration: none;
+  }
+  .social-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
+  footer h4 { color: #fff; font-family: 'Lato', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: .9rem; transition: color .2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-bottom { max-width: 1200px; margin: auto; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: .85rem; opacity: .6; }
+
+  /* WhatsApp float */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25D366; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    text-decoration: none; transition: transform .25s, box-shadow .25s;
+    animation: pop .5s ease 1s both;
+  }
+  .wa-float:hover { transform: scale(1.12); box-shadow: 0 8px 32px rgba(37,211,102,0.6); }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { order: -1; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .cta-btn { display: none; }
+    .hamburger { display: flex; }
+    .forms-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    section { padding: 60px 20px; }
+    .about-stat-1, .about-stat-2 { position: static; display: inline-block; margin: 8px; }
+    .about-visual { padding-bottom: 0; }
+    .form-row { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-circle">A</div>
+      <div class="nav-logo-text">
+        <strong>Amathonga</strong>
+        <span>Funeral Services</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <span class="theme-icon sun">☀️</span>
+        <span class="theme-icon moon">🌙</span>
+      </button>
+      <a href="#booking" class="cta-btn">Book Now</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#packages" onclick="closeMenu()">Packages</a>
+    <a href="#gallery" onclick="closeMenu()">Gallery</a>
+    <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <a href="#booking" onclick="closeMenu()">📋 Book a Service</a>
+    <a href="https://wa.me/27714389248" onclick="closeMenu()">💬 WhatsApp Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Est. 2021 · SADC Countries</div>
+    <h1>Honouring Life<br>With <em>Dignity & Care</em></h1>
+    <p>Compassionate, professional funeral services for families across Southern Africa. We walk beside you in your most difficult moments.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">Book a Service</a>
+      <a href="#packages" class="btn-outline">View Packages</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-dot"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="about-card-icon">🤝</div>
+          <h3>Amathonga Funeral Services</h3>
+          <p>Established in 2021, we are dedicated to providing dignified, professional, and compassionate services to families during their most difficult times.</p>
+          <br>
+          <p style="opacity:.7; font-size:.85rem; font-style:italic;">"Honouring Life"</p>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top: 16px; flex-wrap:wrap; gap:12px;">
+          <div class="about-stat" style="position:static; border-radius:12px; padding:14px 20px; background:var(--gold); color:#1A1200; box-shadow:0 8px 24px rgba(201,168,76,0.4);">
+            <span class="num">2021</span>
+            <span class="lbl">Established</span>
+          </div>
+          <div class="about-stat" style="position:static; border-radius:12px; padding:14px 20px; background:var(--royal); color:#fff; box-shadow:0 8px 24px rgba(21,101,192,0.4);">
+            <span class="num">SADC</span>
+            <span class="lbl">Countries Served</span>
+          </div>
+          <div class="about-stat" style="position:static; border-radius:12px; padding:14px 20px; background:var(--surface2); color:var(--text); border:1px solid var(--border);">
+            <span class="num">12+</span>
+            <span class="lbl">Services Offered</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-label">About Us</span>
+        <h2 class="section-title">A Trusted Partner in <em>Times of Loss</em></h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">Amathonga Funeral Services is a trusted funeral service provider dedicated to helping families honour and celebrate the lives of their loved ones with dignity and respect.</p>
+        <br>
+        <p style="color:var(--text-muted); font-size:.95rem; line-height:1.75; margin-bottom:28px;">We pride ourselves on delivering professional funeral arrangements, quality products, and compassionate support throughout the funeral process. Our mission is to provide affordable, reliable, and professional services while restoring dignity and comfort to grieving families.</p>
+        <div class="values-grid">
+          <div class="value-item"><span class="value-icon">💙</span><span>Respect</span></div>
+          <div class="value-item"><span class="value-icon">🕊️</span><span>Compassion</span></div>
+          <div class="value-item"><span class="value-icon">⭐</span><span>Professionalism</span></div>
+          <div class="value-item"><span class="value-icon">🛡️</span><span>Integrity</span></div>
+          <div class="value-item"><span class="value-icon">✨</span><span>Excellence</span></div>
+          <div class="value-item"><span class="value-icon">🌍</span><span>Community</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="container">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Our <em>Services</em></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Comprehensive funeral services tailored to honour your loved ones with the dignity and care they deserve.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-img">
+          <img src="1.jpeg" alt="FuneralArrangements">
+          <div class="service-img-placeholder"><span class="ph-icon"></span><span>Add Image</span></div>
+        </div>
+        <div class="service-body"><h3>Funeral Arrangements</h3><p>Complete, professional funeral planning and coordination from start to finish.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="2.jpeg" alt="coffin">
+          <div class="service-img-placeholder"><span class="ph-icon"></span><span></span></div>
+        </div>
+        <div class="service-body"><h3>Coffins &amp; Caskets</h3><p>A wide selection of quality coffins and caskets to suit every family's needs and budget.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="3.jpeg" alt="Hearse.Transportation">
+          <div class="service-img-placeholder"><span class="ph-icon"></span><span></span></div>
+        </div>
+        <div class="service-body"><h3>Hearse Transportation</h3><p>Dignified and reliable hearse transportation services across SADC countries.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="4.jpeg" alt="FamilyTransport">
+          <div class="service-img-placeholder"><span class="ph-icon"></span><span></span></div>
+        </div>
+        <div class="service-body"><h3>Family Transport</h3><p>Comfortable family transportation to and from funeral venues and gravesites.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="8.jpg" alt="Tombstone">
+          <div class="service-img-placeholder"><span class="ph-icon"></span><span></span></div>
+        </div>
+        <div class="service-body"><h3>Tombstones</h3><p>Custom-designed tombstones and memorial markers crafted with care and precision.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="5.jpeg" alt="Tents">
+          <div class="service-img-placeholder"><span class="ph-icon"></span><span></span></div>
+        </div>
+        <div class="service-body"><h3>Tents &amp; Chairs</h3><p>Full tent and seating setup for funeral gatherings and memorial services.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="12.webp" alt="Catering">
+          <div class="service-img-placeholder"><span class="ph-icon"></span><span></span></div>
+        </div>
+        <div class="service-body"><h3>Catering Services</h3><p>Professional catering to provide comfort and nourishment for grieving families.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="7.jpeg" alt="GravePrep">
+          <div class="service-img-placeholder"><span class="ph-icon">⛏️</span><span></span></div>
+        </div>
+        <div class="service-body"><h3>Grave Preparation</h3><p>Dignified and respectful grave preparation and burial services.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="9.jpeg" alt="GravePrep">
+          <div class="service-img-placeholder"><span class="ph-icon"></span><span></span></div>
+        </div>
+        <div class="service-body"><h3>Funeral Cover</h3><p>Affordable funeral cover plans designed to ease the financial burden on families.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="11.jpeg" alt="VIPPAck">
+          <div class="service-img-placeholder"><span class="ph-icon">👑</span><span></span></div>
+        </div>
+        <div class="service-body"><h3>VIP Funeral Packages</h3><p>Premium, all-inclusive funeral packages for a truly honourable send-off.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="13.jpeg" alt="Catering">
+          <div class="service-img-placeholder"><span class="ph-icon"></span><span>Add Image</span></div>
+        </div>
+        <div class="service-body"><h3>Cremation Services</h3><p>Compassionate and dignified cremation services with full support throughout.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="10.jpeg" alt="Floral">
+          <div class="service-img-placeholder"><span class="ph-icon"></span><span></span></div>
+        </div>
+        <div class="service-body"><h3>Floral Arrangements</h3><p>Beautiful, meaningful floral arrangements to honour and celebrate a life.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="container">
+    <span class="section-label">Funeral Packages</span>
+    <h2 class="section-title">Packages <em>Tailored</em> For You</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Customised funeral packages to meet the needs of every family. Detailed pricing will be provided upon enquiry.</p>
+    <div class="packages-grid">
+      <div class="package-card">
+        <div class="package-header">
+          <div class="pkg-tag">Basic Care</div>
+          <h3>Essential Package</h3>
+        </div>
+        <div class="package-body">
+          <ul class="pkg-features">
+            <li>Standard coffin or casket</li>
+            <li>Hearse transportation</li>
+            <li>Grave preparation</li>
+            <li>Basic floral arrangement</li>
+            <li>Administrative assistance</li>
+          </ul>
+          <p class="pkg-note">Contact us for pricing</p>
+          <a href="#booking" class="submit-btn" style="display:block; text-align:center; text-decoration:none; padding:14px;">Enquire Now</a>
+        </div>
+      </div>
+      <div class="package-card featured">
+        <div class="package-header">
+          <div class="pkg-tag">Full Service</div>
+          <h3>Standard Package</h3>
+        </div>
+        <div class="package-body">
+          <ul class="pkg-features">
+            <li>Premium coffin or casket</li>
+            <li>Hearse &amp; family transport</li>
+            <li>Tents, chairs &amp; setup</li>
+            <li>Catering services</li>
+            <li>Floral arrangements</li>
+            <li>Grave preparation</li>
+            <li>Administrative support</li>
+          </ul>
+          <p class="pkg-note">Contact us for pricing</p>
+          <a href="#booking" class="submit-btn" style="display:block; text-align:center; text-decoration:none; padding:14px; background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:#1A1200;">Enquire Now</a>
+        </div>
+      </div>
+      <div class="package-card">
+        <div class="package-header">
+          <div class="pkg-tag">Premium Service</div>
+          <h3>VIP Package</h3>
+        </div>
+        <div class="package-body">
+          <ul class="pkg-features">
+            <li>Luxury VIP coffin or casket</li>
+            <li>Full motorcade &amp; transport</li>
+            <li>Premium catering</li>
+            <li>Custom tombstone design</li>
+            <li>Elaborate floral arrangements</li>
+            <li>Full event management</li>
+            <li>Cross-border SADC support</li>
+            <li>24/7 dedicated coordination</li>
+          </ul>
+          <p class="pkg-note">Contact us for pricing</p>
+          <a href="#booking" class="submit-btn" style="display:block; text-align:center; text-decoration:none; padding:14px;">Enquire Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNERAL COVER APPLICATION -->
+<section id="cover" class="cover-section">
+  <div class="container">
+    <span class="section-label">Funeral Cover</span>
+    <h2 class="section-title">Apply for <em>Funeral Cover</em></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">Protect your family from unexpected funeral costs. Apply online today and get peace of mind.</p>
+    <div class="forms-grid" id="booking">
+      <!-- COVER FORM -->
+      <div class="form-card">
+        <h3>Funeral Cover Application</h3>
+        <p class="sub">Fill in your details and we'll contact you within 24 hours.</p>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="e.g. John"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="e.g. Dlamini"></div>
+        </div>
+        <div class="form-group"><label>ID Number</label><input type="text" placeholder="Your ID number"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+27 xx xxx xxxx"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Number of Members to Cover</label><select><option>Just myself</option><option>Myself + spouse</option><option>Family (up to 5)</option><option>Extended family (6+)</option></select></div>
+        <div class="form-group"><label>Province / Country</label><input type="text" placeholder="e.g. Gauteng, South Africa"></div>
+        <button class="submit-btn" onclick="submitForm(this)">Submit Application</button>
+        <div class="success-msg">✅ Thank you! We'll contact you within 24 hours to finalise your cover.</div>
+      </div>
+      <!-- BOOKING FORM -->
+      <div class="form-card">
+        <h3>Book a Funeral Service</h3>
+        <p class="sub">Schedule a consultation or book a specific service.</p>
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+27 xx xxx xxxx"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="form-group"><label>Service Required</label>
+          <select>
+            <option>-- Select a Service --</option>
+            <option>Funeral Arrangements</option>
+            <option>Coffins &amp; Caskets</option>
+            <option>Hearse Transportation</option>
+            <option>Tombstone</option>
+            <option>Catering Services</option>
+            <option>Cremation Services</option>
+            <option>VIP Package</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Preferred Date</label><input type="date"></div>
+        <div class="form-group"><label>Additional Message</label><textarea placeholder="Any specific requirements or questions..."></textarea></div>
+        <button class="submit-btn" onclick="submitForm(this)">Submit Booking</button>
+        <div class="success-msg">✅ Booking received! Our team will reach out to you shortly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery-section">
+  <div class="container">
+    <span class="section-label">Gallery</span>
+    <h2 class="section-title">Our <em>Gallery</em></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">A glimpse into our services, vehicles, and facilities. Add your images directly into the slides below.</p>
+
+    <div class="slideshow-card">
+      <div class="slideshow-track" id="slideshowTrack">
+
+        <!-- ═══════════════════════════════════════════════════════
+             HOW TO ADD YOUR IMAGES:
+             1. Copy a <div class="slide"> block below
+             2. Uncomment the <img> tag and set src="path/to/your-image.jpg"
+             3. Remove the <div class="slide-placeholder">...</div> block
+             4. Update the label text inside <div class="slide-label">
+             You can add as many slides as you need — the JS handles them all.
+        ═══════════════════════════════════════════════════════ -->
+
+        <!-- SLIDE 1 -->
+        <div class="slide active">
+          <img src="7.jpeg" alt="GravePrep">
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+          <img src="1.jpeg" alt="GravePrep">
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+          <img src="13.jpeg" alt="GravePrep">
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide">
+          <img src="10.jpeg" alt="GravePrep">
+        </div>
+
+        <!-- SLIDE 5 -->
+        <div class="slide">
+          <img src="4.jpeg" alt="GravePrep">
+        </div>
+
+        <!-- SLIDE 6 -->
+        <div class="slide">
+          <img src="2.jpeg" alt="GravePrep">
+        </div>
+        <!-- ADD MORE SLIDES HERE following the same pattern -->
+
+      </div><!-- end .slideshow-track -->
+
+      <div class="slideshow-controls">
+        <button class="slide-arrow" id="prevBtn" onclick="moveSlide(-1)" aria-label="Previous">&#8592;</button>
+        <div class="slide-dots" id="slideDots"></div>
+        <span class="slide-counter" id="slideCounter">1 / 8</span>
+        <button class="play-btn playing" id="playBtn" onclick="togglePlay()">⏸ Auto</button>
+        <button class="slide-arrow" id="nextBtn" onclick="moveSlide(1)" aria-label="Next">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <span class="section-label">Testimonials</span>
+    <h2 class="section-title">Words from <em>Families We've Served</em></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">We are honoured to have walked alongside these families during their most difficult times.</p>
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Amathonga Funeral Services was an absolute blessing to our family during the hardest time of our lives. They handled everything with such professionalism and warmth. We couldn't have asked for better support.</p>
+        <div class="testi-author"><div class="testi-avatar">NM</div><div class="testi-info"><strong>Nomsa M.</strong><span>Johannesburg, Gauteng</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">From the coffin selection to the catering and transportation, everything was handled seamlessly. Lancelot and his team showed incredible compassion throughout the entire process. Highly recommended.</p>
+        <div class="testi-author"><div class="testi-avatar">TK</div><div class="testi-info"><strong>Thabo K.</strong><span>Sandton, Gauteng</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">We used Amathonga for my grandmother's funeral and I was amazed at the dignity they brought to the entire service. Their cross-border support for repatriation was invaluable. Thank you sincerely.</p>
+        <div class="testi-author"><div class="testi-avatar">ZD</div><div class="testi-info"><strong>Zanele D.</strong><span>Bulawayo, Zimbabwe</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Need Immediate Assistance?</h2>
+  <p>We're available around the clock to support your family. Reach out to us anytime via phone or WhatsApp.</p>
+  <div class="cta-band-btns">
+    <a href="https://wa.me/27714389248" class="wa-btn" target="_blank">💬 WhatsApp Us</a>
+    <a href="tel:0100234316" class="btn-primary" style="background:rgba(255,255,255,0.15); color:#fff; border:2px solid rgba(255,255,255,0.4); box-shadow:none;">📞 0100 234 316</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <span class="section-label">Contact Us</span>
+    <h2 class="section-title">Get In <em>Touch</em></h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">We're here for you 24/7. Reach out through any of the channels below.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><h4>Physical Address</h4><p>17 Southway Ave, Unit 126 Kelvin Manor<br>Kelvin, Sandton, Gauteng</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><h4>Phone</h4><a href="tel:0100234316">0100 234 316</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div><h4>WhatsApp</h4><a href="https://wa.me/27714389248" target="_blank">071 438 9248</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div><h4>Email</h4><a href="mailto:mlilolancelot@gmail.com">mlilolancelot@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌍</div>
+          <div><h4>Areas Serviced</h4><p>All SADC Countries</p></div>
+        </div>
+        <!-- Contact Form -->
+        <div class="form-card" style="margin-top:0; padding:28px;">
+          <h3 style="font-size:1.2rem; margin-bottom:6px;">Send a Message</h3>
+          <p class="sub">We'll respond within a few hours.</p>
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+          <div class="form-group"><label>Email or Phone</label><input type="text" placeholder="How can we reach you?"></div>
+          <div class="form-group"><label>Message</label><textarea placeholder="How can we help you?"></textarea></div>
+          <button class="submit-btn" onclick="submitForm(this)">Send Message</button>
+          <div class="success-msg">✅ Message sent! We'll be in touch shortly.</div>
+        </div>
+      </div>
+      <div>
+        <div class="map-placeholder">
+          <iframe class="map-embed" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3582.9!2d28.0636!3d-26.0685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e950c00000000%3A0x0!2sKelvin%2C+Sandton%2C+South+Africa!5e0!3m2!1sen!2sza!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div style="background:var(--surface2); border-radius:16px; padding:24px; margin-top:20px; border:1px solid var(--border);">
+          <h4 style="font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:14px;">🕐 We're Available 24/7</h4>
+          <p style="color:var(--text-muted); font-size:.9rem; line-height:1.7;">Grief doesn't follow a schedule, and neither do we. Our compassionate team is always ready to assist you, day or night, every day of the year.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="circle">A</div>
+        <strong>Amathonga Funeral Services</strong>
+      </div>
+      <p>Providing dignified, compassionate funeral services to families across Southern Africa since 2021. Honouring Life, one family at a time.</p>
+      <div class="social-links">
+        <a href="https://wa.me/27714389248" class="social-link" target="_blank" title="WhatsApp">💬</a>
+        <a href="mailto:mlilolancelot@gmail.com" class="social-link" title="Email">✉️</a>
+        <a href="tel:0100234316" class="social-link" title="Call">📞</a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="#services">Funeral Arrangements</a></li>
+        <li><a href="#services">Coffins &amp; Caskets</a></li>
+        <li><a href="#services">Hearse Transport</a></li>
+        <li><a href="#services">Tombstones</a></li>
+        <li><a href="#services">Cremation</a></li>
+        <li><a href="#cover">Funeral Cover</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="tel:0100234316">📞 0100 234 316</a></li>
+        <li><a href="https://wa.me/27714389248">💬 071 438 9248</a></li>
+        <li><a href="mailto:mlilolancelot@gmail.com">✉️ Email Us</a></li>
+        <li><a href="#contact">📍 Kelvin, Sandton</a></li>
+        <li><a href="#booking">📋 Book a Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Amathonga Funeral Services. All rights reserved.</span>
+    <span>Honouring Life · Est. 2021 · SADC Countries</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/27714389248" class="wa-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+  }
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const ham = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    ham.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+  // ── SLIDESHOW ──
+  (function() {
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('slideDots');
+    const counter = document.getElementById('slideCounter');
+    const playBtn = document.getElementById('playBtn');
+    let current = 0;
+    let autoTimer = null;
+    const total = slides.length;
+
+    // Build dots
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'slide-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      d.onclick = () => goTo(i);
+      dotsContainer.appendChild(d);
+    });
+
+    function goTo(n) {
+      slides[current].classList.remove('active');
+      dotsContainer.children[current].classList.remove('active');
+      current = (n + total) % total;
+      slides[current].classList.add('active');
+      dotsContainer.children[current].classList.add('active');
+      counter.textContent = (current + 1) + ' / ' + total;
+    }
+
+    window.moveSlide = function(dir) { goTo(current + dir); };
+
+    function startAuto() {
+      autoTimer = setInterval(() => goTo(current + 1), 4000);
+      playBtn.textContent = '⏸ Auto';
+      playBtn.classList.add('playing');
+    }
+    function stopAuto() {
+      clearInterval(autoTimer); autoTimer = null;
+      playBtn.textContent = '▶ Auto';
+      playBtn.classList.remove('playing');
+    }
+    window.togglePlay = function() { autoTimer ? stopAuto() : startAuto(); };
+
+    // Swipe support
+    let touchStartX = 0;
+    const track = document.getElementById('slideshowTrack');
+    track.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) goTo(current + (diff > 0 ? 1 : -1));
+    }, { passive: true });
+
+    // Keyboard
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') goTo(current - 1);
+      if (e.key === 'ArrowRight') goTo(current + 1);
+    });
+
+    startAuto();
+    counter.textContent = '1 / ' + total;
+  })();
+    const card = btn.closest('.form-card');
+    const msg = card.querySelector('.success-msg');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    setTimeout(() => {
+      msg.style.display = 'block';
+      btn.textContent = '✓ Sent';
+    }, 1200);
+</script>
+</body>
+</html>
